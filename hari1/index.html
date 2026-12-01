@@ -193,7 +193,9 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:24px 14px 40p
       <span>Mula bekerja</span><span>Januari 2026 (pekerja baharu, kurang setahun)</span>
       <span>Kejadian</span><span>Oktober 2026, 7.15 pagi. Menunggang motosikal dari rumah ke stesen MRT untuk ke tempat kerja. Sebuah kereta menukar lorong secara tiba-tiba dan melanggar motosikalnya.</span>
       <span>Kecederaan</span><span>Tangan kiri, kaki kiri (luka, 7 jahitan), belakang kepala dan telinga kanan; lebam kaki kanan. Dimasukkan ke wad hospital kerajaan, kemudian rawatan lanjut di hospital pakar swasta.</span>
-      <span>Bayaran PERKESO</span><span class="big">RM4,601.14 <span class="meta">(cuti sakit 30 hari)</span></span>
+      <span>Purata gaji</span><span>RM3,000 sebulan (purata 6 bulan)</span>
+      <span>Bayaran sehari</span><span>RM78.67</span>
+      <span>Bayaran PERKESO</span><span class="big">RM2,360.10 <span class="meta">(cuti sakit 30 hari)</span></span>
     </div>
   </div>
   <div class="card case b">
@@ -202,7 +204,9 @@ footer{text-align:center;font-size:12.5px;color:var(--mut);padding:24px 14px 40p
       <span>Mula bekerja</span><span>September 2022</span>
       <span>Kejadian</span><span>Menunggang motosikal dari rumah ke tempat kerja. Sebuah kereta membelok ke lorong kiri tanpa isyarat dan berlanggar dengannya.</span>
       <span>Kecederaan</span><span>Sakit pada leher hingga dada kanan, termasuk tangan kanan.</span>
-      <span>Bayaran PERKESO</span><span class="big">RM229.28 <span class="meta">(cuti sakit 5 hari)</span></span>
+      <span>Purata gaji</span><span>RM6,000 sebulan (purata 6 bulan)</span>
+      <span>Bayaran sehari</span><span>RM158.67 (kadar maksimum)</span>
+      <span>Bayaran PERKESO</span><span class="big">RM4,760.10 <span class="meta">(cuti sakit 30 hari)</span></span>
     </div>
   </div>
 
@@ -313,7 +317,7 @@ $('#cpTeam').onclick=function(){copy(teamText())};
 // KK1 calculator
 function rm(v){return 'RM'+v.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function calc(){var s=+$('#sal').value,d=+$('#mc').value;$('#salV').textContent=rm(s);$('#mcV').textContent=d+' hari';
- var daily=Math.min(s,6000)/30,rate=Math.max(30,Math.min(158.67,daily*0.8)),ok=d>=4?rate*d:0;
+ var w=Math.min(Math.ceil(s/100)*100,6000)-50,rate=Math.max(30,Math.min(158.67,Math.round(w/30*0.8*100)/100)),ok=d>=4?Math.round(rate*d*100)/100:0;
  $('#cOk').textContent=rm(ok);$('#cOkN').textContent=d>=4?'≈ '+rm(rate)+' sehari':'Cuti sakit kurang 4 hari: tiada bayaran';
  $('#cNo').textContent=rm(0);$('#cNo').nextElementSibling.textContent='Pendapatan hilang ≈ '+rm(s/30*d)+', ditanggung sendiri dan keluarga'}
 $('#sal').oninput=calc;$('#mc').oninput=calc;calc();
